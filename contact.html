@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Ramzi Moulahi</title>
+  <meta name="description" content="Contactez Ramzi Moulahi, professeur de maths et physique-chimie.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <header id="entete"></header>
+
+  <div class="titre-page">
+    <div class="conteneur">
+      <h1>Contact</h1>
+      <p>Une question sur un cours ? Écrivez-moi, je réponds dès que possible.</p>
+    </div>
+  </div>
+
+  <section class="bloc">
+    <div class="conteneur contact-grille">
+      <form class="formulaire" action="https://formspree.io/f/mrpkjvpj" method="POST">
+        <label>Nom et prénom
+          <input type="text" name="nom" required autocomplete="name">
+        </label>
+        <label>Adresse e-mail
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>Classe
+          <select name="classe">
+            <option>CAP 1</option>
+            <option>CAP 2</option>
+            <option>2nde Bac Pro</option>
+            <option>1ère Bac Pro</option>
+            <option>Terminale Bac Pro</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label>Message
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+        <input class="piege" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p style="margin:0;color:var(--gris);font-size:.9rem">Les informations saisies servent uniquement à répondre à votre message.</p>
+        <button class="btn" type="submit">Envoyer</button>
+      </form>
+      <aside class="carte">
+        <span class="icone">✉️</span>
+        <h3>Par e-mail</h3>
+        <p><a href="mailto:rmoulahi@immac.fr">rmoulahi@immac.fr</a></p>
+        <p style="margin-top:.8rem">Ramzi Moulahi<br>Institution Immaculée Conception</p>
+        <h3 style="margin-top:1.2rem">Mes réseaux</h3>
+        <div class="reseaux clair" data-reseaux></div>
+      </aside>
+    </div>
+  </section>
+
+  <footer id="pied"></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
