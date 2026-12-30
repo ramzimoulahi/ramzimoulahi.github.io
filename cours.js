@@ -73,11 +73,17 @@ window.COURS = {
     matieres: {
       maths: {
         titre: "Mathématiques",
+        numerote: true,
         chapitres: [
           { titre: "Suites numériques", cours: "premiere-suites-numeriques-fiche.pdf" },
-          { titre: "Le polynôme de degré 2", cours: "premiere-polynome-degre-2-fiche.pdf" },
+          { titre: "Résolution graphique d'équations et d'inéquations" },
+          { titre: "Statistiques à deux variables" },
+          { titre: "Fonctions polynômes de degré 2 (équations du second degré)", cours: "premiere-polynome-degre-2-fiche.pdf" },
           { titre: "Probabilités" },
-          { titre: "Trigonométrie" }
+          { titre: "Trigonométrie" },
+          { titre: "Fonction dérivée et fonction inverse" },
+          { titre: "Vecteurs du plan", description: "En lien avec la co-intervention" },
+          { titre: "Géométrie dans l'espace" }
         ]
       },
       sciences: {
