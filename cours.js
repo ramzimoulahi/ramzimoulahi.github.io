@@ -1,6 +1,6 @@
 /*
   AJOUTER UN COURS : trouvez le chapitre voulu et ajoutez les liens (entre guillemets).
-  Liens possibles : cours, exercices, corrige, video, simulation
+  Liens possibles : cours, exercices, quiz, corrige, video, simulation
   Exemple :
     { titre: "Suites numériques", cours: "premiere-suites-numeriques-fiche.pdf",
       video: "https://www.youtube.com/watch?v=XXXXXXXX" }
@@ -75,7 +75,7 @@ window.COURS = {
         titre: "Mathématiques",
         numerote: true,
         chapitres: [
-          { titre: "Suites numériques", cours: "premiere-suites-numeriques-fiche.pdf" },
+          { titre: "Suites numériques", cours: "premiere-suites-numeriques-fiche.pdf", exercices: "premiere-suites-numeriques-exercices.pdf", quiz: "quiz.html?id=suites" },
           { titre: "Résolution graphique d'équations et d'inéquations" },
           { titre: "Statistiques à deux variables" },
           { titre: "Fonctions polynômes de degré 2 (équations du second degré)", cours: "premiere-polynome-degre-2-fiche.pdf" },
