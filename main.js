@@ -21,8 +21,7 @@
     "</svg>";
 
   var niveaux = [
-    ["cap1", "CAP 1"],
-    ["cap2", "CAP 2"],
+    ["cap", "CAP"],
     ["seconde", "2nde Bac Pro"],
     ["premiere", "1ère Bac Pro"],
     ["terminale", "Terminale Bac Pro"]

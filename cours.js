@@ -2,58 +2,39 @@
   AJOUTER UN COURS : trouvez le chapitre voulu et ajoutez les liens (entre guillemets).
   Liens possibles : cours, exercices, corrige, video, simulation
   Exemple :
-    { titre: "Proportionnalité", cours: "cap1-proportionnalite-cours.pdf",
-      exercices: "cap1-proportionnalite-exercices.pdf",
+    { titre: "Suites numériques", cours: "premiere-suites-numeriques-fiche.pdf",
       video: "https://www.youtube.com/watch?v=XXXXXXXX" }
   Les fichiers PDF se déposent à la racine du site (même endroit que index.html).
   Un chapitre sans lien affiche "Bientôt disponible".
-  Les chapitres ci-dessous sont des exemples : modifiez-les selon votre progression.
 */
 window.COURS = {
-  cap1: {
-    titre: "CAP 1ère année",
-    description: "Maths et physique-chimie pour la première année de CAP.",
+  cap: {
+    titre: "CAP",
+    description: "Maths et physique-chimie pour le CAP.",
     matieres: {
       maths: {
         titre: "Mathématiques",
         chapitres: [
-          { titre: "Calcul numérique et fractions", description: "Opérations, priorités, fractions." },
-          { titre: "Proportionnalité et pourcentages", description: "Tableaux, coefficients, remises et augmentations." },
-          { titre: "Grandeurs et conversions", description: "Longueurs, aires, volumes, unités." },
-          { titre: "Statistiques", description: "Lire et représenter des données, moyenne." }
+          { titre: "Calcul numérique et fractions" },
+          { titre: "Proportionnalité et pourcentages" },
+          { titre: "Grandeurs et conversions" },
+          { titre: "Statistiques" },
+          { titre: "Équations du premier degré" },
+          { titre: "Fonctions et graphiques" },
+          { titre: "Géométrie : Pythagore et Thalès" },
+          { titre: "Probabilités" }
         ]
       },
       sciences: {
         titre: "Physique-Chimie",
         chapitres: [
-          { titre: "Sécurité au laboratoire et pictogrammes", description: "Risques, étiquettes, gestes de sécurité." },
-          { titre: "Mélanges et solutions", description: "Dissolution, concentration, dilution." },
-          { titre: "Électricité : circuits simples", description: "Tension, intensité, loi d'Ohm." },
-          { titre: "Mouvement et vitesse", description: "Vitesse moyenne, unités." }
-        ]
-      }
-    }
-  },
-  cap2: {
-    titre: "CAP 2ème année",
-    description: "Maths et physique-chimie pour la deuxième année de CAP, jusqu'à l'examen.",
-    matieres: {
-      maths: {
-        titre: "Mathématiques",
-        chapitres: [
-          { titre: "Équations du premier degré", description: "Résoudre et modéliser des situations." },
-          { titre: "Fonctions et graphiques", description: "Lire, tracer, interpréter." },
-          { titre: "Géométrie : Pythagore et Thalès", description: "Calculs de longueurs." },
-          { titre: "Probabilités", description: "Expériences aléatoires, fréquences." }
-        ]
-      },
-      sciences: {
-        titre: "Physique-Chimie",
-        chapitres: [
-          { titre: "Puissance et énergie électrique", description: "P = U × I, consommation." },
-          { titre: "Acides et bases, pH", description: "Mesure du pH, produits d'entretien." },
-          { titre: "Transformations chimiques", description: "Réactifs, produits, équations." },
-          { titre: "Révisions examen CAP", description: "Sujets types et méthode." }
+          { titre: "Sécurité au laboratoire et pictogrammes" },
+          { titre: "Mélanges et solutions" },
+          { titre: "Électricité : circuits simples" },
+          { titre: "Mouvement et vitesse" },
+          { titre: "Puissance et énergie électrique" },
+          { titre: "Acides et bases, pH" },
+          { titre: "Transformations chimiques" }
         ]
       }
     }
@@ -65,19 +46,23 @@ window.COURS = {
       maths: {
         titre: "Mathématiques",
         chapitres: [
-          { titre: "Nombres et calculs", description: "Puissances, racines, écriture scientifique." },
-          { titre: "Statistiques à une variable", description: "Moyenne, médiane, étendue." },
-          { titre: "Fonctions affines", description: "Représentation graphique, équation de droite." },
-          { titre: "Géométrie plane et dans l'espace", description: "Aires, volumes, solides usuels." }
+          { titre: "Proportionnalité et pourcentages" },
+          { titre: "Statistiques à une variable" },
+          { titre: "Probabilités" },
+          { titre: "Équations du premier degré" },
+          { titre: "Notion de fonction" },
+          { titre: "Aire et volume" },
+          { titre: "Fonction affine" },
+          { titre: "Fonctions de référence" }
         ]
       },
       sciences: {
         titre: "Physique-Chimie",
         chapitres: [
-          { titre: "Constitution de la matière", description: "Atomes, molécules, ions." },
-          { titre: "Signaux et mesures", description: "Signaux électriques et sonores." },
-          { titre: "Mouvement et forces", description: "Modélisation, vecteurs force." },
-          { titre: "Chimie et environnement", description: "Combustions, pollution, transformations." }
+          { titre: "Constitution de la matière" },
+          { titre: "Signaux et mesures" },
+          { titre: "Mouvement et forces" },
+          { titre: "Chimie et environnement" }
         ]
       }
     }
@@ -89,19 +74,19 @@ window.COURS = {
       maths: {
         titre: "Mathématiques",
         chapitres: [
-          { titre: "Suites numériques", description: "Suites arithmétiques et géométriques." },
-          { titre: "Second degré", description: "Fonctions du second degré, équations." },
-          { titre: "Probabilités", description: "Arbres, probabilités conditionnelles." },
-          { titre: "Trigonométrie", description: "Sinus, cosinus, tangente." }
+          { titre: "Suites numériques", cours: "premiere-suites-numeriques-fiche.pdf" },
+          { titre: "Second degré" },
+          { titre: "Probabilités" },
+          { titre: "Trigonométrie" }
         ]
       },
       sciences: {
         titre: "Physique-Chimie",
         chapitres: [
-          { titre: "Énergie et puissance", description: "Rendement, transferts d'énergie." },
-          { titre: "Électricité : régime continu et alternatif", description: "Lois, mesures." },
-          { titre: "Solutions et dosages", description: "Concentration, titrage." },
-          { titre: "Mécanique", description: "Pression, travail, énergie mécanique." }
+          { titre: "Énergie et puissance" },
+          { titre: "Électricité : régime continu et alternatif" },
+          { titre: "Solutions et dosages" },
+          { titre: "Mécanique" }
         ]
       }
     }
@@ -113,19 +98,24 @@ window.COURS = {
       maths: {
         titre: "Mathématiques",
         chapitres: [
-          { titre: "Fonctions exponentielles et logarithmes", description: "Étude et applications." },
-          { titre: "Dérivation", description: "Nombre dérivé, variations." },
-          { titre: "Statistiques à deux variables", description: "Nuages de points, ajustement." },
-          { titre: "Révisions bac pro", description: "Sujets types et méthode." }
+          { titre: "Statistiques à deux variables" },
+          { titre: "Suites géométriques" },
+          { titre: "Probabilités" },
+          { titre: "Fonction exponentielle" },
+          { titre: "Trigonométrie" },
+          { titre: "Logarithme décimal" },
+          { titre: "Vecteurs" },
+          { titre: "Fonction polynôme de degré 3" },
+          { titre: "Révisions et préparation CCF" }
         ]
       },
       sciences: {
         titre: "Physique-Chimie",
         chapitres: [
-          { titre: "Ondes et signaux", description: "Ondes sonores et lumineuses." },
-          { titre: "Chimie organique et matériaux", description: "Familles de composés, polymères." },
-          { titre: "Énergie et transition énergétique", description: "Sources, bilans." },
-          { titre: "Révisions bac pro", description: "Sujets types et méthode." }
+          { titre: "Ondes et signaux" },
+          { titre: "Chimie organique et matériaux" },
+          { titre: "Énergie et transition énergétique" },
+          { titre: "Révisions bac pro" }
         ]
       }
     }
