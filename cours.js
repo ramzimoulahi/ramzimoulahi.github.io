@@ -82,7 +82,7 @@ window.COURS = {
           { titre: "Probabilités" },
           { titre: "Trigonométrie" },
           { titre: "Fonction dérivée et fonction inverse" },
-          { titre: "Vecteurs du plan", description: "En lien avec la co-intervention" },
+          { titre: "Vecteurs du plan" },
           { titre: "Géométrie dans l'espace" }
         ]
       },
