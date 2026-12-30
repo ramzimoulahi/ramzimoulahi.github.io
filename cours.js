@@ -75,7 +75,7 @@ window.COURS = {
         titre: "Mathématiques",
         chapitres: [
           { titre: "Suites numériques", cours: "premiere-suites-numeriques-fiche.pdf" },
-          { titre: "Second degré" },
+          { titre: "Le polynôme de degré 2", cours: "premiere-polynome-degre-2-fiche.pdf" },
           { titre: "Probabilités" },
           { titre: "Trigonométrie" }
         ]
