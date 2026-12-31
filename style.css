@@ -322,6 +322,8 @@ section.bloc h2 { font-size: 1.9rem; margin: 0 0 .5rem; color: #0b2a6f; }
 .chapitre.numerote.empile .liens { margin-left: 52px; }
 .lien.quiz { background: var(--accent); color: #0b2a6f; }
 .lien.quiz:hover { background: #f59e0b; color: #0b2a6f; }
+.liens.liste { flex-direction: column; flex-wrap: nowrap; gap: .5rem; }
+.lien.item { display: flex; align-items: center; gap: .7rem; margin: 0; padding: .6rem 1rem; border-radius: 12px; font-size: 1rem; }
 
 /* Quiz */
 .quiz-carte { max-width: 760px; margin-inline: auto; background: #fff; border: 1px solid var(--bord); border-radius: 22px; padding: 1.8rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .05); }

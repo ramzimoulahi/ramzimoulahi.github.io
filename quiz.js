@@ -33,9 +33,9 @@
     return a;
   }
 
-  // Chaque essai mélange l'ordre des réponses pour éviter d'apprendre la lettre par cœur
+  // Chaque essai mélange l'ordre des questions et celui des réponses
   function demarrer() {
-    essai = data.questions.map(function (q) {
+    essai = melanger(data.questions).map(function (q) {
       var ordre = melanger(q.choix.map(function (_, i) { return i; }));
       return { q: q, ordre: ordre };
     });

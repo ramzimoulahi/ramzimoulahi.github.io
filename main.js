@@ -69,7 +69,7 @@
       '<div class="pied-droite"><div class="reseaux">' + reseaux + '</div><a href="mentions-legales.html">Mentions légales</a></div></div>';
   }
 
-  // Pages de niveau : affichage des chapitres à partir de cours.js
+  // Pages de niveau : affichage des chapitres à partir de data/cours.js
   var cle = document.body.dataset.niveau;
   var conteneur = document.getElementById("niveau");
   if (!cle || !conteneur || !window.COURS) return;
@@ -101,14 +101,15 @@
     var couleurs = ["#2563eb", "#0d9488", "#16a34a", "#f97316", "#db2777", "#7c3aed", "#1d4ed8", "#4d7c0f", "#d97706"];
     var html = m.chapitres.map(function (c, i) {
       var actifs = types.filter(function (t) { return c[t[0]]; });
-      var liens = actifs.map(function (t) {
+      var liste = actifs.length > 1;
+      var liens = actifs.map(function (t, k) {
         var externe = t[0] === "quiz" ? "" : ' target="_blank" rel="noopener"';
-        return '<a class="lien' + (t[0] === "quiz" ? " quiz" : "") + '" href="' + encodeURI(c[t[0]]) + '"' + externe + ">" + t[1] + "</a>";
+        return '<a class="lien' + (t[0] === "quiz" ? " quiz" : "") + (liste ? " item" : "") + '" href="' + encodeURI(c[t[0]]) + '"' + externe + ">" + t[1] + "</a>";
       }).join("");
       var num = m.numerote ? '<span class="num" style="background:' + couleurs[i % couleurs.length] + '">' + (i + 1) + "</span>" : "";
-      return '<div class="chapitre ' + matiere + (m.numerote ? " numerote" : "") + (actifs.length > 1 ? " empile" : "") + '">' + num + '<div class="texte"><h3>' + echapper(c.titre) + "</h3>" +
+      return '<div class="chapitre ' + matiere + (m.numerote ? " numerote" : "") + (liste ? " empile" : "") + '">' + num + '<div class="texte"><h3>' + echapper(c.titre) + "</h3>" +
         (c.description ? "<p>" + echapper(c.description) + "</p>" : "") + "</div>" +
-        '<div class="liens">' + (liens || '<span class="bientot">Bientôt disponible</span>') + "</div></div>";
+        '<div class="liens' + (liste ? " liste" : "") + '">' + (liens || '<span class="bientot">Bientôt disponible</span>') + "</div></div>";
     }).join("");
     document.getElementById("chapitres").innerHTML = html;
     document.querySelectorAll(".onglet").forEach(function (o) {
