@@ -42,6 +42,7 @@ LIBELLES = {t: l for t, _, l in TYPES}
 
 erreurs = []
 avertissements = []
+images_utilisees = set()
 
 
 def nfc(s):
@@ -73,6 +74,25 @@ def lire_texte(chemin):
         return f.read()
 
 
+EXT_IMAGES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")
+
+
+def resoudre_image(nom, dossier, rel, no):
+    """Renvoie l'adresse d'une image du quiz (fichier du chapitre ou lien https), ou None."""
+    nom = nfc(nom.strip())
+    if re.match(r"^https?://\S+$", nom):
+        return nom
+    chemin = os.path.join(dossier, nom)
+    if os.path.splitext(nom)[1].lower() not in EXT_IMAGES:
+        erreur(rel, f"Ligne {no} : « {nom} » n'est pas une image (png, jpg, jpeg, gif, webp, svg).", no)
+        return None
+    if not os.path.isfile(chemin):
+        erreur(rel, f"Ligne {no} : l'image « {nom} » est introuvable dans le dossier du chapitre (vérifie le nom, majuscules comprises).", no)
+        return None
+    images_utilisees.add(os.path.abspath(chemin))
+    return quote(os.path.relpath(chemin, SRC).replace(os.sep, "/"), safe="/")
+
+
 def analyser_quiz(chemin, rel, titre_defaut):
     """Format : « 1. Question », options « a) texte » (la bonne précédée de *), « Explication: ... »."""
     lignes = lire_texte(chemin).replace("\r", "").split("\n")
@@ -80,6 +100,7 @@ def analyser_quiz(chemin, rel, titre_defaut):
     questions = []
     cur = None
     zone = None  # "q", "opt" ou "expl" : où rattacher une ligne de continuation
+    dossier = os.path.dirname(chemin)
 
     for no, brut in enumerate(lignes, 1):
         s = brut.strip()
@@ -91,16 +112,31 @@ def analyser_quiz(chemin, rel, titre_defaut):
         m_q = re.match(r"^(\d+)\s*[.)]\s*(.+)$", s)
         m_opt = re.match(r"^(\*?)\s*([a-fA-F])\s*[.)]\s*(.+)$", s)
         m_exp = re.match(r"^(explication|explanation)\s*:", norm(s))
+        m_img = re.match(r"^image\s*:\s*(\S.*)$", s, re.I)
         if m_q:
-            cur = {"q": nfc(m_q.group(2).strip()), "choix": [], "bonnes": [], "explication": "", "ligne": no}
+            cur = {"q": nfc(m_q.group(2).strip()), "choix": [], "images": [], "bonnes": [], "explication": "",
+                   "image": "", "imageExplication": "", "ligne": no}
             questions.append(cur)
             zone = "q"
         elif cur is None:
             erreur(rel, f"Ligne {no} : le quiz doit commencer par « Titre: ... » (facultatif) puis « 1. Question ».", no)
+        elif m_img and zone in ("q", "expl"):
+            url = resoudre_image(m_img.group(1), dossier, rel, no)
+            if url:
+                cur["image" if zone == "q" else "imageExplication"] = url
+        elif m_img:
+            erreur(rel, f"Ligne {no} : « Image: » se place juste après la question, après « Explication: », ou à la place du texte d'une réponse (ex. « b) Image: schema.png »).", no)
         elif m_opt and zone in ("q", "opt"):
             if m_opt.group(1):
                 cur["bonnes"].append(len(cur["choix"]))
-            cur["choix"].append(nfc(m_opt.group(3).strip()))
+            texte = nfc(m_opt.group(3).strip())
+            m_ci = re.match(r"^image\s*:\s*(\S.*)$", texte, re.I)
+            if m_ci:
+                cur["images"].append(resoudre_image(m_ci.group(1), dossier, rel, no) or "")
+                texte = ""
+            else:
+                cur["images"].append("")
+            cur["choix"].append(texte)
             zone = "opt"
         elif m_exp:
             cur["explication"] = nfc(s.split(":", 1)[1].strip())
@@ -121,7 +157,14 @@ def analyser_quiz(chemin, rel, titre_defaut):
         elif len(q["bonnes"]) != 1:
             erreur(rel, f"Question {i} : il faut marquer exactement UNE bonne réponse avec * (ex. « *c) ... »).", q["ligne"])
         else:
-            resultat.append({"q": q["q"], "choix": q["choix"], "bonne": q["bonnes"][0], "explication": q["explication"]})
+            item = {"q": q["q"], "choix": q["choix"], "bonne": q["bonnes"][0], "explication": q["explication"]}
+            if q["image"]:
+                item["image"] = q["image"]
+            if any(q["images"]):
+                item["images"] = q["images"]
+            if q["imageExplication"]:
+                item["imageExplication"] = q["imageExplication"]
+            resultat.append(item)
     return titre, resultat
 
 
@@ -137,6 +180,7 @@ def type_du_fichier(stem):
 def ressources_chapitre(classe, titre_classe, matiere, dossier, titre_chap, num, quiz_out):
     chemin_dossier = os.path.join(RACINE, classe, matiere, dossier)
     trouves = []
+    inconnus = []
     for nom in sorted(os.listdir(chemin_dossier)):
         chemin = os.path.join(chemin_dossier, nom)
         rel = os.path.relpath(chemin, SRC).replace(os.sep, "/")
@@ -148,7 +192,7 @@ def ressources_chapitre(classe, titre_classe, matiere, dossier, titre_chap, num,
             continue
         type_, prefixe = type_du_fichier(stem)
         if not type_:
-            avert(rel, "Fichier ignoré : son nom doit commencer par cours, exercices, corrige, quiz, video ou simulation.")
+            inconnus.append((chemin, rel))
             continue
         reste = re.sub(r"[-_.\s]+", " ", stem[len(prefixe):]).strip()
         libelle = LIBELLES[type_] + (" – " + reste if reste else "")
@@ -178,6 +222,11 @@ def ressources_chapitre(classe, titre_classe, matiere, dossier, titre_chap, num,
             avert(rel, "Les fichiers .txt ne sont pas affichés ici (sauf quiz.txt, video.txt, simulation.txt). Fichier ignoré.")
         else:
             trouves.append((type_, libelle, quote(rel, safe="/")))
+
+    # Les images citées dans un quiz ne sont pas des documents à afficher : pas d'avertissement pour elles
+    for chemin, rel in inconnus:
+        if os.path.abspath(chemin) not in images_utilisees:
+            avert(rel, "Fichier ignoré : son nom doit commencer par cours, exercices, corrige, quiz, video ou simulation (ou être une image citée dans quiz.txt).")
 
     ordre = {t: i for i, (t, _, _) in enumerate(TYPES)}
     trouves.sort(key=lambda r: ordre[r[0]])

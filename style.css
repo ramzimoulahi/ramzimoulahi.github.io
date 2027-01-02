@@ -353,6 +353,10 @@ section.bloc h2 { font-size: 1.9rem; margin: 0 0 .5rem; color: #0b2a6f; }
 .quiz-choix button:hover { border-color: var(--couleur); background: var(--couleur-claire); }
 .quiz-choix button[aria-pressed="true"] { border-color: var(--couleur); background: var(--couleur-claire); font-weight: 700; }
 .quiz-choix .lettre { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--couleur); color: #fff; font-weight: 800; font-size: .9rem; }
+.quiz-img { display: block; max-width: 100%; height: auto; margin: .6rem 0 1.1rem; border-radius: 12px; border: 1px solid var(--bord); background: #fff; }
+.quiz-choix .contenu { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.quiz-img.reponse { max-height: 180px; width: auto; margin: 0; }
+.corr-item .quiz-img { max-height: 220px; width: auto; margin: .4rem 0; }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; filter: none; }
 .score-bloc { text-align: center; padding: 1rem 0 1.5rem; }

@@ -11,9 +11,9 @@ Tout est dans le dossier **`cours`**, rangé ainsi :
 
 ```
 cours
- └─ premiere                     ← la classe : cap, seconde, premiere, terminale
-     └─ maths                    ← la matière : maths ou sciences
-         └─ 01-Suites numériques ← un chapitre (numéro + titre)
+ └─ premiere
+     └─ maths
+         └─ 01-Suites numériques
              ├─ cours.pdf
              ├─ exercices.pdf
              ├─ corrige.pdf
@@ -82,6 +82,31 @@ Règles :
 - `Explication:` est affichée à la fin dans la correction. La ligne `Titre:` est facultative.
 - Le site mélange tout seul l'ordre des questions et des réponses, calcule le score (sur le nombre de questions) et affiche la correction. Les élèves peuvent recommencer autant de fois qu'ils veulent.
 - Un exemple complet se trouve dans `cours/premiere/maths/01-Suites numériques/quiz.txt`.
+
+### Ajouter des images dans un quiz
+
+1. Dépose l'image (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp` ou `.svg`) **dans le même dossier que `quiz.txt`**, avec un nom simple et sans espace (par exemple `nuage1.png`). Les images citées dans le quiz n'affichent pas d'avertissement.
+2. Dans `quiz.txt`, écris `Image:` suivi du nom exact du fichier, à l'un de ces endroits :
+
+```
+1. Quel nuage de points est représenté ci-dessous ?
+Image: nuage1.png
+a) Un nuage croissant
+*b) Un nuage décroissant
+Explication: La tendance descend.
+Image: explication1.png
+
+2. Quelle courbe est une droite ?
+a) Image: courbe-a.png
+*b) Image: courbe-b.png
+c) Aucune des deux
+```
+
+- `Image: nuage1.png` juste après la question : image de la **question**.
+- `Image: explication1.png` juste après `Explication:` : image de l'**explication**.
+- `a) Image: courbe-a.png` : image à la place du texte d'une **réponse**.
+- Une réponse peut être une image seule, ou un texte seul. Les majuscules du nom de fichier comptent (`Nuage.PNG` n'est pas `nuage.png`).
+- Si une image est introuvable, l'onglet **Actions** affiche une croix rouge avec le nom de l'image et la ligne à corriger ; le site garde sa version précédente.
 
 ## 5. Ajouter une vidéo ou une simulation
 

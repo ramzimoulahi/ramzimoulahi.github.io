@@ -25,6 +25,15 @@
     return d.innerHTML;
   }
 
+  function image(url, alt, classe) {
+    return url ? '<img class="quiz-img ' + (classe || "") + '" src="' + echapper(url).replace(/"/g, "%22") + '" alt="' + echapper(alt) + '" loading="lazy">' : "";
+  }
+
+  // Contenu d'une réponse : image éventuelle puis texte
+  function reponse(q, orig) {
+    return image(q.images && q.images[orig], "Réponse " + LETTRES[orig], "reponse") + (q.choix[orig] ? "<span>" + echapper(q.choix[orig]) + "</span>" : "");
+  }
+
   function melanger(tab) {
     var a = tab.slice();
     for (var i = a.length - 1; i > 0; i--) {
@@ -50,13 +59,13 @@
     var total = essai.length;
     var choix = e.ordre.map(function (orig, pos) {
       return '<button type="button" data-orig="' + orig + '" aria-pressed="false"><span class="lettre">' +
-        LETTRES[pos] + "</span><span>" + echapper(e.q.choix[orig]) + "</span></button>";
+        LETTRES[pos] + '</span><span class="contenu">' + reponse(e.q, orig) + "</span></button>";
     }).join("");
     racine.innerHTML =
       '<div class="quiz-carte">' +
       '<div class="quiz-info">Question ' + (index + 1) + " / " + total + "</div>" +
       '<div class="quiz-progres" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + index + '"><span style="width:' + (index / total * 100) + '%"></span></div>' +
-      '<p class="quiz-question">' + echapper(e.q.q) + "</p>" +
+      '<p class="quiz-question">' + echapper(e.q.q) + "</p>" + image(e.q.image, "Illustration de la question") +
       '<div class="quiz-choix">' + choix + "</div>" +
       '<div class="quiz-actions"><span></span><button class="btn" id="suivant" type="button" disabled>' +
       (index === total - 1 ? "Voir mon score" : "Question suivante →") + "</button></div></div>";
@@ -88,9 +97,9 @@
     var corrections = essai.map(function (e, i) {
       var juste = reponses[i] === e.q.bonne;
       return '<div class="corr-item' + (juste ? "" : " faux") + '"><h4>' + (juste ? "✅ " : "❌ ") + (i + 1) + ". " + echapper(e.q.q) + "</h4>" +
-        '<p>Ta réponse : <span class="' + (juste ? "ok" : "ko") + '">' + echapper(e.q.choix[reponses[i]]) + "</span></p>" +
-        (juste ? "" : '<p>Bonne réponse : <span class="ok">' + echapper(e.q.choix[e.q.bonne]) + "</span></p>") +
-        '<p class="expl">💡 ' + echapper(e.q.explication) + "</p></div>";
+        '<p>Ta réponse : <span class="' + (juste ? "ok" : "ko") + '">' + reponse(e.q, reponses[i]) + "</span></p>" +
+        (juste ? "" : '<p>Bonne réponse : <span class="ok">' + reponse(e.q, e.q.bonne) + "</span></p>") +
+        '<p class="expl">💡 ' + echapper(e.q.explication) + "</p>" + image(e.q.imageExplication, "Illustration de l'explication") + "</div>";
     }).join("");
 
     racine.innerHTML =
