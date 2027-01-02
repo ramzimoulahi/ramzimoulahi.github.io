@@ -44,7 +44,8 @@ Le **nom du fichier** décide du bouton qui apparaît sur le site :
 | `video` | 🎬 Vidéo | fichier texte **video.txt** avec le lien (voir §5) |
 | `simulation` | 🧪 Simulation | fichier texte **simulation.txt** avec le lien (voir §5) |
 
-- Si un chapitre contient **plusieurs** cours, ajoute un mot après : `cours-partie1.pdf`, `cours-partie2.pdf`. Le bouton s'appellera « Cours – partie1 ».
+- **Plusieurs fichiers du même type** : ajoute-les un par un, chacun donne son propre bouton, dans l'ordre naturel des noms. Exemples : `cours.pdf`, `cours-2.pdf`, `exercices.pdf`, `exercices-2.pdf`, `corrige.pdf`, `corrige-2.pdf`. Les boutons s'appellent « Cours », « Cours – 2 », « Exercices – 2 »… Tu peux aussi écrire un mot parlant : `exercices-somme.pdf` donne « Exercices – somme ».
+- Tu peux déposer les fichiers quand tu veux, un à la fois : les anciens ne changent pas.
 - Un chapitre **sans aucun fichier** affiche « Bientôt disponible ».
 - Évite les accents et les espaces dans les **noms de fichiers** (`exercices.pdf` et non `Exercices élève.pdf`), surtout le début du nom.
 
@@ -126,11 +127,20 @@ c) Aucune des deux
 
 ## 5. Ajouter une vidéo ou une simulation
 
-Crée un fichier texte **`video.txt`** (ou `simulation.txt`) qui contient **seulement le lien complet**, sur une seule ligne :
+Crée un fichier texte **`video.txt`** (ou `simulation.txt`) qui contient **le lien complet**, sur une ligne :
 
 ```
 https://www.youtube.com/watch?v=XXXXXXXXXXX
 ```
+
+Pour donner un titre au bouton, ajoute une ligne `Titre:` :
+
+```
+Titre: Tracer un nuage de points
+https://www.youtube.com/watch?v=XXXXXXXXXXX
+```
+
+**Plusieurs vidéos ou simulations** : un fichier par lien (`video.txt`, `video-2.txt`, `simulation.txt`, `simulation-2.txt`…). Chaque fichier contient un seul lien. Sans `Titre:`, les boutons s'appellent « Vidéo », « Vidéo – 2 »…
 
 ## 6. Ajouter un nouveau chapitre
 

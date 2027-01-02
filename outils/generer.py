@@ -227,10 +227,15 @@ def ressources_chapitre(classe, titre_classe, matiere, dossier, titre_chap, num,
                 }
                 trouves.append((type_, libelle, f"quiz.html?id={identifiant}", identifiant))
         elif type_ in ("video", "simulation") and ext == ".txt":
-            url = next((l.strip() for l in lire_texte(chemin).splitlines() if l.strip()), "")
-            if not re.match(r"^https?://\S+$", url):
-                erreur(rel, "Ce fichier doit contenir un lien complet commençant par https:// (une seule ligne).")
+            lignes = [l.strip() for l in lire_texte(chemin).splitlines() if l.strip()]
+            titre_lien = next((nfc(l.split(":", 1)[1].strip()) for l in lignes if re.match(r"^titre\s*:", norm(l))), "")
+            autres = [l for l in lignes if not re.match(r"^titre\s*:", norm(l))]
+            url = autres[0] if autres else ""
+            if len(autres) != 1 or not re.match(r"^https?://\S+$", url):
+                erreur(rel, "Ce fichier doit contenir un seul lien complet commençant par https:// (et, si tu veux, une ligne « Titre: ... »).")
                 continue
+            if titre_lien:
+                libelle = titre_lien
             trouves.append((type_, libelle, url, None))
         elif ext == ".txt":
             avert(rel, "Les fichiers .txt ne sont pas affichés ici (sauf quiz.txt, video.txt, simulation.txt). Fichier ignoré.")
