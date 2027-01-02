@@ -1,0 +1,74 @@
+Titre: Quiz : équations et inéquations
+
+1. Que signifie résoudre graphiquement f(x) = g(x) ?
+a) Lire les ordonnées des points d’intersection
+*b) Lire les abscisses des points d’intersection
+c) Lire où Cf coupe l’axe des abscisses
+d) Lire où Cg coupe l’axe des ordonnées
+Explication: Les solutions sont des valeurs de x.
+
+2. Les solutions d’une équation se lisent sur :
+a) l’axe des ordonnées
+b) la courbe de f seule
+*c) l’axe des abscisses
+d) la légende
+Explication: L’axe des abscisses est l’axe des x.
+
+3. Résoudre f(x) ⩾ g(x), c’est chercher où Cf est :
+a) en dessous de Cg ou la coupe
+b) au-dessus de l’axe des abscisses
+c) à droite de Cg
+*d) au-dessus de Cg ou la coupe
+Explication: f(x) est plus grand que g(x) ou égal à g(x).
+
+4. Quelles sont les solutions de f(x) = g(x) ?
+Image: graphique.png
+*a) S = {-1 ; 2}
+b) S = {1 ; 4}
+c) S = {-2 ; 3}
+d) S = [-1 ; 2]
+Explication: Les courbes se coupent en x = -1 et x = 2.
+
+5. Quelles sont les solutions de f(x) ⩾ g(x) ?
+Image: graphique.png
+a) S = [-1 ; 2]
+b) S = ]-1 ; 2[
+*c) S = [-2 ; -1] ∪ [2 ; 3]
+d) S = {-1 ; 2}
+Explication: Cf est au-dessus de Cg ou la coupe sur ces deux intervalles.
+
+6. Quelles sont les solutions de f(x) < g(x) ?
+Image: graphique.png
+a) S = [-1 ; 2]
+*b) S = ]-1 ; 2[
+c) S = [-2 ; -1[
+d) S = ]2 ; 3]
+Explication: Cf est strictement en dessous de Cg ; les bornes sont exclues.
+
+7. Avec le signe ⩾, les abscisses des intersections sont :
+a) exclues de la solution
+b) toujours négatives
+c) toujours nulles
+*d) comprises dans la solution
+Explication: En ces points, f(x) = g(x) : c’est autorisé.
+
+8. L’intervalle ]1 ; 4] contient-il 1 et 4 ?
+*a) 4 mais pas 1
+b) 1 mais pas 4
+c) 1 et 4
+d) ni 1 ni 4
+Explication: Crochet tourné vers l’extérieur : borne exclue.
+
+9. f(x) = x² et g(x) = x + 2. Le nombre 2 est-il solution de f(x) = g(x) ?
+a) Non, car f(2) = 2
+b) Non, car g(2) = 2
+*c) Oui, car f(2) = g(2) = 4
+d) Oui, car f(2) = g(2) = 2
+Explication: 2² = 4 et 2 + 2 = 4.
+
+10. A(x) = 5x + 30 et B(x) = 10x. Pour quel x a-t-on A(x) = B(x) ?
+a) x = 3
+*b) x = 6
+c) x = 30
+d) x = 10
+Explication: 5 × 6 + 30 = 60 et 10 × 6 = 60.
