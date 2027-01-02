@@ -83,6 +83,22 @@ Règles :
 - Le site mélange tout seul l'ordre des questions et des réponses, calcule le score (sur le nombre de questions) et affiche la correction. Les élèves peuvent recommencer autant de fois qu'ils veulent.
 - Un exemple complet se trouve dans `cours/premiere/maths/01-Suites numériques/quiz.txt`.
 
+### Plusieurs quiz dans un même chapitre
+
+Dépose autant de fichiers que tu veux, dont le nom commence par `quiz` :
+
+```
+quiz.txt
+quiz-2.txt
+quiz-somme-des-termes.txt
+```
+
+- Chaque fichier donne **un bouton 🎯 Quiz** sur le site, dans l'ordre naturel des noms (`quiz`, `quiz-2`, `quiz-3`, …, `quiz-10`).
+- Le texte du bouton est la ligne **`Titre:`** du fichier (par exemple `Titre: Quiz 2 : la somme des termes`). Sans `Titre:`, le bouton s'appelle « Quiz – 2 », « Quiz – somme des termes »…
+- Donne un **titre différent** à chaque quiz pour que les élèves les distinguent.
+- Chaque quiz a son propre score et sa propre correction.
+- Les images d'un quiz se déposent dans le même dossier (voir ci-dessous) et peuvent être partagées entre plusieurs quiz.
+
 ### Ajouter des images dans un quiz
 
 1. Dépose l'image (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp` ou `.svg`) **dans le même dossier que `quiz.txt`**, avec un nom simple et sans espace (par exemple `nuage1.png`). Les images citées dans le quiz n'affichent pas d'avertissement.

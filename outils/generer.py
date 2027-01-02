@@ -168,6 +168,12 @@ def analyser_quiz(chemin, rel, titre_defaut):
     return titre, resultat
 
 
+def tri_naturel(nom):
+    """quiz, quiz-2, quiz-3, quiz-10 (et non quiz-10 avant quiz-3)."""
+    sans_separateurs = re.sub(r"[^a-z0-9]+", "", norm(os.path.splitext(nom)[0]))
+    return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", sans_separateurs)]
+
+
 def type_du_fichier(stem):
     n = norm(stem)
     for t, prefs, _ in TYPES:
@@ -181,7 +187,8 @@ def ressources_chapitre(classe, titre_classe, matiere, dossier, titre_chap, num,
     chemin_dossier = os.path.join(RACINE, classe, matiere, dossier)
     trouves = []
     inconnus = []
-    for nom in sorted(os.listdir(chemin_dossier)):
+    titres_quiz = {}
+    for nom in sorted(os.listdir(chemin_dossier), key=tri_naturel):
         chemin = os.path.join(chemin_dossier, nom)
         rel = os.path.relpath(chemin, SRC).replace(os.sep, "/")
         if not os.path.isfile(chemin) or nom.startswith("."):
@@ -202,7 +209,14 @@ def ressources_chapitre(classe, titre_classe, matiere, dossier, titre_chap, num,
                 avert(rel, "Le quiz doit être un fichier texte (quiz.txt). Fichier ignoré.")
                 continue
             identifiant = "-".join(x for x in [classe, matiere, num or slug(titre_chap), slug(reste)] if x)
+            if identifiant in quiz_out:
+                n = 2
+                while f"{identifiant}-v{n}" in quiz_out:
+                    n += 1
+                avert(rel, f"Ce quiz a un nom très proche d'un autre quiz du chapitre : renomme-le pour éviter la confusion (il est conservé sous le nom « {identifiant}-v{n} »).")
+                identifiant = f"{identifiant}-v{n}"
             titre_quiz, questions = analyser_quiz(chemin, rel, f"Quiz : {titre_chap}")
+            titres_quiz[identifiant] = titre_quiz
             if questions:
                 quiz_out[identifiant] = {
                     "titre": titre_quiz,
@@ -211,17 +225,17 @@ def ressources_chapitre(classe, titre_classe, matiere, dossier, titre_chap, num,
                     "retour": f"niveau-{classe}.html",
                     "questions": questions,
                 }
-                trouves.append((type_, libelle, f"quiz.html?id={identifiant}"))
+                trouves.append((type_, libelle, f"quiz.html?id={identifiant}", identifiant))
         elif type_ in ("video", "simulation") and ext == ".txt":
             url = next((l.strip() for l in lire_texte(chemin).splitlines() if l.strip()), "")
             if not re.match(r"^https?://\S+$", url):
                 erreur(rel, "Ce fichier doit contenir un lien complet commençant par https:// (une seule ligne).")
                 continue
-            trouves.append((type_, libelle, url))
+            trouves.append((type_, libelle, url, None))
         elif ext == ".txt":
             avert(rel, "Les fichiers .txt ne sont pas affichés ici (sauf quiz.txt, video.txt, simulation.txt). Fichier ignoré.")
         else:
-            trouves.append((type_, libelle, quote(rel, safe="/")))
+            trouves.append((type_, libelle, quote(rel, safe="/"), None))
 
     # Les images citées dans un quiz ne sont pas des documents à afficher : pas d'avertissement pour elles
     for chemin, rel in inconnus:
@@ -230,7 +244,17 @@ def ressources_chapitre(classe, titre_classe, matiere, dossier, titre_chap, num,
 
     ordre = {t: i for i, (t, _, _) in enumerate(TYPES)}
     trouves.sort(key=lambda r: ordre[r[0]])
-    return [{"type": t, "label": l, "url": u} for t, l, u in trouves]
+    # Plusieurs quiz : chaque bouton porte le titre écrit dans le fichier (« Titre: ... »), sinon « Quiz – 2 », « Quiz – 3 »
+    nb_quiz = sum(1 for r in trouves if r[0] == "quiz")
+    from collections import Counter
+    frequence = Counter(titres_quiz.values())
+    resultat = []
+    for t, l, u, ident in trouves:
+        titre_q = titres_quiz.get(ident) if ident else None
+        if titre_q and nb_quiz > 1 and titre_q != f"Quiz : {titre_chap}" and frequence[titre_q] == 1:
+            l = titre_q
+        resultat.append({"type": t, "label": l, "url": u})
+    return resultat
 
 
 def cle_tri(d):
