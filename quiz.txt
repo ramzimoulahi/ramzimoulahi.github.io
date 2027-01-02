@@ -1,0 +1,71 @@
+Titre: Quiz : les suites arithmétiques
+
+1. Laquelle de ces suites est arithmétique ?
+a) 3 ; 6 ; 12 ; 24
+b) 1 ; 4 ; 9 ; 16
+*c) 5 ; 9 ; 13 ; 17
+d) 2 ; 3 ; 5 ; 8
+Explication: On ajoute toujours 4.
+
+2. Quelle est la raison de la suite 20 ; 17 ; 14 ; 11 ?
+a) 3
+*b) −3
+c) −2
+d) 20
+Explication: r = 17 − 20 = −3.
+
+3. U₁ = 7 et r = 5. Que vaut U₂ ?
+a) 35
+b) 17
+c) 2
+*d) 12
+Explication: U₂ = U₁ + r = 7 + 5 = 12.
+
+4. Quelle est la formule du terme général d'une suite arithmétique ?
+*a) Uₙ = U₁ + (n − 1) × r
+b) Uₙ = U₁ + (n + 1) × r
+c) Uₙ = r + (n − 1) × U₁
+d) Uₙ = U₁ × (n − 1) × r
+Explication: On ajoute (n − 1) fois la raison au premier terme.
+
+5. U₁ = 4 et r = 3. Que vaut U₁₀ ?
+a) 34
+b) 30
+*c) 31
+d) 43
+Explication: U₁₀ = 4 + 9 × 3 = 31.
+
+6. Une suite arithmétique de raison r = −2 est :
+a) croissante
+*b) décroissante
+c) constante
+d) d'abord croissante
+Explication: La raison est négative.
+
+7. Comment représente-t-on graphiquement une suite ?
+a) par une courbe continue
+b) par des segments reliés
+c) par une droite entière
+*d) par des points non reliés
+Explication: n est un nombre entier : les points sont isolés.
+
+8. Quelle fonction affine est associée à la suite Uₙ = 5 + 2n ?
+*a) f(x) = 5 + 2x
+b) f(x) = 2 + 5x
+c) f(x) = 7 + 2x
+d) f(x) = 5 − 2x
+Explication: On remplace n par x.
+
+9. U₁ = 2 et U₅ = 18. Que vaut la somme des 5 premiers termes ?
+a) 100
+b) 40
+*c) 50
+d) 20
+Explication: S₅ = 5 × (2 + 18) / 2 = 50.
+
+10. Tom épargne 50 € le 1er mois. Chaque mois, il dépose 10 € de plus que le mois précédent. Combien dépose-t-il le 6e mois ?
+a) 110 €
+*b) 100 €
+c) 60 €
+d) 300 €
+Explication: U₆ = 50 + 5 × 10 = 100 €.

@@ -1,0 +1,4 @@
+Déposez ici les fichiers de ce chapitre :
+  cours.pdf, exercices.pdf, corrige.pdf, quiz.txt, video.txt, simulation.txt
+(voir le fichier README.md à la racine du dépôt pour le mode d'emploi).
+Ce fichier est ignoré par le site : tu peux le laisser ou le supprimer.
