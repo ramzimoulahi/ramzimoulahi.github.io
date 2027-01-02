@@ -93,8 +93,13 @@ https://www.youtube.com/watch?v=XXXXXXXXXXX
 
 ## 6. Ajouter un nouveau chapitre
 
-Sur ton ordinateur, crée un dossier nommé `NN-Titre du chapitre` (par exemple `10-Probabilités conditionnelles`), mets dedans tes fichiers, puis glisse ce **dossier** dans **Add file → Upload files** depuis le dossier de la bonne matière.
-N'utilise pas de `:` ni de `/` dans le nom du dossier.
+1. Ouvre le dossier de la matière (par exemple `cours` → `premiere` → `maths`).
+2. Clique sur **Add file → Create new file**.
+3. Dans le champ du nom, tape le dossier du nouveau chapitre suivi de `/LISEZ-MOI.txt`, par exemple : `10-Probabilités conditionnelles/LISEZ-MOI.txt`. Chaque `/` tapé crée un dossier.
+4. Écris un mot dans le fichier (par exemple « chapitre »), puis clique sur **Commit changes**.
+5. Ouvre le nouveau dossier et dépose ses fichiers avec **Add file → Upload files** (voir §2).
+
+N'utilise pas de `:` dans le nom du dossier. Pour changer le titre ou l'ordre d'un chapitre, il faut renommer son dossier : demande de l'aide, car GitHub ne permet pas de renommer un dossier directement.
 
 ## 7. Et si ça ne marche pas ?
 
