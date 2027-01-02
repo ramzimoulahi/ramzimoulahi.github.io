@@ -69,7 +69,7 @@
       '<div class="pied-droite"><div class="reseaux">' + reseaux + '</div><a href="mentions-legales.html">Mentions légales</a></div></div>';
   }
 
-  // Pages de niveau : affichage des chapitres à partir de data/cours.js
+  // Pages de niveau : affichage des chapitres à partir de cours.js (généré depuis le dossier cours/)
   var cle = document.body.dataset.niveau;
   var conteneur = document.getElementById("niveau");
   if (!cle || !conteneur || !window.COURS) return;
@@ -81,14 +81,7 @@
   document.getElementById("niveau-titre").textContent = niveau.titre;
   document.getElementById("niveau-desc").textContent = niveau.description;
 
-  var types = [
-    ["cours", "📄 Cours"],
-    ["exercices", "✏️ Exercices"],
-    ["quiz", "🎯 Quiz"],
-    ["corrige", "✅ Corrigé"],
-    ["video", "🎬 Vidéo"],
-    ["simulation", "🧪 Simulation"]
-  ];
+  var ICONES = { cours: "📄", exercices: "✏️", quiz: "🎯", corrige: "✅", video: "🎬", simulation: "🧪" };
 
   function echapper(t) {
     var d = document.createElement("div");
@@ -100,7 +93,7 @@
     var m = niveau.matieres[matiere];
     var couleurs = ["#2563eb", "#0d9488", "#16a34a", "#f97316", "#db2777", "#7c3aed", "#1d4ed8", "#4d7c0f", "#d97706"];
     var html = m.chapitres.map(function (c, i) {
-      var actifs = types.filter(function (t) { return c[t[0]]; });
+      var actifs = c.ressources || [];
       var num = m.numerote ? '<span class="num" style="background:' + couleurs[i % couleurs.length] + '">' + (i + 1) + "</span>" : "";
       var texte = '<span class="texte"><h3>' + echapper(c.titre) + "</h3>" +
         (c.description ? "<p>" + echapper(c.description) + "</p>" : "") + "</span>";
@@ -108,14 +101,16 @@
       if (!actifs.length) {
         return '<div class="' + classe + '">' + num + texte + '<span class="bientot">Bientôt disponible</span></div>';
       }
-      var liens = actifs.map(function (t) {
-        var externe = t[0] === "quiz" ? "" : ' target="_blank" rel="noopener"';
-        return '<a class="lien item' + (t[0] === "quiz" ? " quiz" : "") + '" href="' + encodeURI(c[t[0]]) + '"' + externe + ">" + t[1] + "</a>";
+      var liens = actifs.map(function (r) {
+        var quiz = r.type === "quiz";
+        var externe = quiz ? "" : ' target="_blank" rel="noopener"';
+        var href = echapper(r.url).replace(/"/g, "%22");
+        return '<a class="lien item' + (quiz ? " quiz" : "") + '" href="' + href + '"' + externe + ">" + (ICONES[r.type] || "") + " " + echapper(r.label) + "</a>";
       }).join("");
       return '<div class="' + classe + ' accordeon">' +
         '<button type="button" class="chap-tete" aria-expanded="false" aria-controls="chap-' + matiere + "-" + i + '">' + num + texte + '<span class="chevron" aria-hidden="true"></span></button>' +
         '<div class="liens liste" id="chap-' + matiere + "-" + i + '" hidden>' + liens + "</div></div>";
-    }).join("");
+    }).join("") || '<p class="bientot">Bientôt disponible</p>';
     document.getElementById("chapitres").innerHTML = html;
     document.querySelectorAll(".chap-tete").forEach(function (b) {
       b.addEventListener("click", function () {

@@ -8,6 +8,7 @@
     return;
   }
 
+  if (data.cle) document.body.dataset.niveau = data.cle;
   document.title = data.titre + " – Ramzi Moulahi";
   document.getElementById("quiz-titre").textContent = data.titre;
   document.getElementById("quiz-classe").textContent = data.classe;

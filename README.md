@@ -1,37 +1,111 @@
 # Site de cours – Ramzi Moulahi
 
-Site statique (HTML/CSS/JS), sans outil à installer, gratuit sur GitHub Pages.
+Ce dépôt contient le site **https://ramzimoulahi.github.io**.
+Pour ajouter ou modifier des cours, **il n'y a aucun code à toucher** : il suffit de déposer des fichiers dans les bons dossiers. Le site se met à jour tout seul en 1 à 3 minutes.
 
-## Publier en 5 étapes
+---
 
-1. Créez un compte sur https://github.com
-2. Créez un dépôt public nommé `NOM-UTILISATEUR.github.io` (ex. `ramzi-moulahi.github.io`).
-3. Sur la page du dépôt : **Add file → Upload files**, glissez tout le contenu de ce dossier (pas le dossier lui-même), puis **Commit changes**.
-4. **Settings → Pages** : Source = *Deploy from a branch*, branche `main`, dossier `/ (root)` → Save.
-5. Après 1 à 2 minutes, le site est en ligne sur `https://NOM-UTILISATEUR.github.io`.
+## 1. Où sont les cours ?
 
-## Personnaliser
-
-- **Photo** : remplacez `assets/ramzi.jpg` par une autre image du même nom.
-- **Couleurs** : variables en haut de `css/style.css` (une couleur par classe, `.c-cap1`, `.c-cap2`, etc.).
-- **Menu / pied de page / e-mail** : `js/main.js` (constante `EMAIL`), `contact.html` et `mentions-legales.html`.
-
-## Ajouter un cours
-
-1. Déposez le PDF dans le dossier `pdf/` (Add file → Upload files).
-2. Ouvrez `data/cours.js`, trouvez le chapitre et ajoutez les liens
-   (`cours`, `exercices`, `corrige`, `video`, `simulation`), par exemple :
-   `cours: "pdf/cap1/proportionnalite.pdf"`.
-3. Pour une vidéo : publiez-la sur YouTube (« non répertoriée » possible) et collez le lien dans `video`.
-
-## Formulaire de contact (gratuit)
-
-1. Créez un compte sur https://formspree.io et un nouveau formulaire avec votre e-mail.
-2. Copiez l'identifiant (ex. `xyzabcd`) et mettez-le à la fin de l'adresse `https://formspree.io/f/...` dans `contact.html` (déjà fait pour `mrpkjvpj`).
-
-## Tester en local
+Tout est dans le dossier **`cours`**, rangé ainsi :
 
 ```
-python3 -m http.server 8000
+cours
+ └─ premiere                     ← la classe : cap, seconde, premiere, terminale
+     └─ maths                    ← la matière : maths ou sciences
+         └─ 01-Suites numériques ← un chapitre (numéro + titre)
+             ├─ cours.pdf
+             ├─ exercices.pdf
+             ├─ corrige.pdf
+             ├─ quiz.txt
+             └─ video.txt
 ```
-puis ouvrez http://localhost:8000
+
+- Le **numéro** au début du nom du dossier (`01-`, `02-`…) donne l'**ordre** des chapitres.
+- Le **titre** après le numéro est celui qui s'affiche sur le site.
+- Les dossiers de tous les chapitres sont déjà créés. Chacun contient un fichier `LISEZ-MOI.txt` (ignoré par le site).
+
+## 2. Ajouter un cours, des exercices, un corrigé…
+
+1. Va sur le dépôt : https://github.com/ramzimoulahi/ramzimoulahi.github.io
+2. Clique sur **cours**, puis la classe, la matière, et enfin le **dossier du chapitre**.
+3. Clique sur **Add file → Upload files**.
+4. Glisse tes fichiers, puis clique sur le bouton vert **Commit changes**.
+5. Attends 1 à 3 minutes, puis recharge le site avec `Ctrl+F5`.
+
+Le **nom du fichier** décide du bouton qui apparaît sur le site :
+
+| Le nom commence par… | Bouton affiché | Type de fichier |
+|---|---|---|
+| `cours` | 📄 Cours | PDF, Word, PowerPoint, image… |
+| `exercices` | ✏️ Exercices | PDF, Word… |
+| `corrige` | ✅ Corrigé | PDF, Word… |
+| `quiz` | 🎯 Quiz | fichier texte **quiz.txt** (voir §4) |
+| `video` | 🎬 Vidéo | fichier texte **video.txt** avec le lien (voir §5) |
+| `simulation` | 🧪 Simulation | fichier texte **simulation.txt** avec le lien (voir §5) |
+
+- Si un chapitre contient **plusieurs** cours, ajoute un mot après : `cours-partie1.pdf`, `cours-partie2.pdf`. Le bouton s'appellera « Cours – partie1 ».
+- Un chapitre **sans aucun fichier** affiche « Bientôt disponible ».
+- Évite les accents et les espaces dans les **noms de fichiers** (`exercices.pdf` et non `Exercices élève.pdf`), surtout le début du nom.
+
+## 3. Remplacer ou supprimer un fichier
+
+- **Remplacer** : dépose un fichier portant exactement le même nom dans le même dossier. Il remplace l'ancien.
+- **Supprimer** : ouvre le fichier sur GitHub, clique sur les **trois points ⋯** en haut à droite, puis **Delete file**, puis **Commit changes**.
+
+## 4. Ajouter un quiz (fichier `quiz.txt`)
+
+Crée un fichier texte (Bloc-notes) nommé **`quiz.txt`**, enregistré en **UTF-8**, puis dépose-le dans le dossier du chapitre.
+
+```
+Titre: Quiz : les suites arithmétiques
+
+1. Laquelle de ces suites est arithmétique ?
+a) 3 ; 6 ; 12 ; 24
+b) 1 ; 4 ; 9 ; 16
+*c) 5 ; 9 ; 13 ; 17
+d) 2 ; 3 ; 5 ; 8
+Explication: On ajoute toujours 4.
+
+2. Quelle est la raison de la suite 20 ; 17 ; 14 ; 11 ?
+a) 3
+*b) -3
+c) -2
+d) 20
+Explication: r = 17 - 20 = -3.
+```
+
+Règles :
+- Chaque question commence par un numéro : `1.`, `2.`, …
+- Les réponses sont `a)`, `b)`, `c)`, `d)` (2 à 6 réponses).
+- **Mets une étoile `*` devant la bonne réponse**, et une seule par question (`*c)`).
+- `Explication:` est affichée à la fin dans la correction. La ligne `Titre:` est facultative.
+- Le site mélange tout seul l'ordre des questions et des réponses, calcule le score (sur le nombre de questions) et affiche la correction. Les élèves peuvent recommencer autant de fois qu'ils veulent.
+- Un exemple complet se trouve dans `cours/premiere/maths/01-Suites numériques/quiz.txt`.
+
+## 5. Ajouter une vidéo ou une simulation
+
+Crée un fichier texte **`video.txt`** (ou `simulation.txt`) qui contient **seulement le lien complet**, sur une seule ligne :
+
+```
+https://www.youtube.com/watch?v=XXXXXXXXXXX
+```
+
+## 6. Ajouter un nouveau chapitre
+
+Sur ton ordinateur, crée un dossier nommé `NN-Titre du chapitre` (par exemple `10-Probabilités conditionnelles`), mets dedans tes fichiers, puis glisse ce **dossier** dans **Add file → Upload files** depuis le dossier de la bonne matière.
+N'utilise pas de `:` ni de `/` dans le nom du dossier.
+
+## 7. Et si ça ne marche pas ?
+
+1. Ouvre l'onglet **Actions** du dépôt. La ligne du haut est ta dernière mise à jour.
+   - ✅ coche verte : tout est bon, recharge le site avec `Ctrl+F5`.
+   - 🟠 point orange : en cours, patiente quelques minutes.
+   - ❌ croix rouge : clique dessus. Le message en rouge indique **le fichier et la ligne** à corriger (par exemple une étoile manquante dans `quiz.txt`). Corrige le fichier : une nouvelle mise à jour démarre toute seule.
+2. Les messages en jaune (« Fichier ignoré ») ne bloquent rien : ils signalent un fichier dont le nom n'est pas reconnu.
+3. Pendant une erreur, **le site reste en ligne** avec sa dernière version valide.
+4. Pour relancer à la main : **Actions → Mise à jour du site → Run workflow**.
+
+## Ce qu'il ne faut pas toucher
+
+Les fichiers à la racine du dépôt (`index.html`, `main.js`, `style.css`…), le dossier `outils` et le dossier `.github` font fonctionner le site. Les cours se gèrent uniquement dans le dossier **`cours`**.
